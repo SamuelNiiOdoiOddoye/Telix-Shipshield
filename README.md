@@ -564,3 +564,10 @@ The current MVP establishes the foundation. The longer-term challenge is to make
 ---
 
 *Telix ShipShield — a project execution foundation today, with a vision for evidence-aware delivery assurance tomorrow.*
+
+
+## Contributors and acknowledgements
+
+- **Samuel Nii Odoi Oddoye** — Project owner and developer.
+- **Rowena Serwaah Danquah** ([@DSRowena](https://github.com/DSRowena)) — Manual QA testing and feedback.
+
