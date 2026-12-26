@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Telix ShipShield · Plan, execute, and deliver with confidence{% endblock %}
+{% block extra_head %}
+<meta name="description" content="Turn ideas and ongoing work into structured plans, visible progress, and evidence-aware delivery. Explore Telix ShipShield.">
+{% endblock %}
+{% block content %}
+<main>
+    <section class="shell landing-hero">
+        <div class="landing-copy">
+            <div class="eyebrow"><span class="live-dot"></span> PROJECT EXECUTION & DELIVERY ASSURANCE</div>
+            <h1>Bring your next project into focus. Keep the work moving.</h1>
+            <p class="landing-lead">Whether you're shaping a new idea or returning to move an existing project forward, ShipShield gives your work a clearer structure — from the first plan to the evidence behind delivery.</p>
+            <div class="landing-actions">
+                <a class="button" href="{% url 'projects:register' %}">Create your workspace <span aria-hidden="true">→</span></a>
+                <a class="button secondary" href="{% url 'login' %}">Sign in to continue</a>
+            </div>
+            <p class="landing-note">Already using ShipShield? Sign in to return to your projects. New here? Create an account and start with a project of your own.</p>
+        </div>
+        <div class="landing-preview" aria-label="Illustration of a project delivery workspace">
+            <div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span><span class="mono">PROJECT / DELIVERY OVERVIEW</span><span class="preview-status">IN VIEW</span></div>
+            <div class="preview-body">
+                <div class="preview-label">YOUR PROJECT, AT A GLANCE</div>
+                <div class="preview-title">From intention to evidence.</div>
+                <div class="preview-progress"><span></span></div>
+                <div class="preview-meta"><span>Milestones and tasks</span><strong>Structured</strong></div>
+                <div class="preview-line"><span></span><span></span></div>
+                <div class="preview-meta"><span>Risks and open questions</span><strong>Visible</strong></div>
+                <div class="preview-line short"><span></span><span></span></div>
+                <div class="preview-meta"><span>Evidence and delivery status</span><strong>Traceable</strong></div>
+                <div class="preview-evidence"><span>✓</span> Progress is easier to understand when the reasoning is visible.</div>
+            </div>
+        </div>
+        <div class="landing-orbit landing-orbit-a" aria-hidden="true"></div>
+        <div class="landing-orbit landing-orbit-b" aria-hidden="true"></div>
+    </section>
+
+    <section class="shell landing-section" id="how-it-works">
+        <div class="landing-section-heading">
+            <div class="eyebrow">A CLEARER WAY TO WORK</div>
+            <h2>Structure the work. Understand the status. Know what comes next.</h2>
+            <p>ShipShield connects the pieces that often get scattered across documents, task lists, repositories, and conversations.</p>
+        </div>
+        <div class="landing-feature-grid">
+            <article class="landing-feature">
+                <span class="feature-number">01</span>
+                <h3>Shape the plan</h3>
+                <p>Capture the outcome, organize milestones and tasks, and define acceptance criteria before execution begins.</p>
+            </article>
+            <article class="landing-feature">
+                <span class="feature-number">02</span>
+                <h3>Keep progress visible</h3>
+                <p>Track work, update task status, and record risks so important details don't disappear between check-ins.</p>
+            </article>
+            <article class="landing-feature">
+                <span class="feature-number">03</span>
+                <h3>Keep evidence in context</h3>
+                <p>Associate supporting records with the work and distinguish submitted information from what has actually been verified.</p>
+            </article>
+            <article class="landing-feature">
+                <span class="feature-number">04</span>
+                <h3>Inspect before delivery</h3>
+                <p>Connect a GitHub repository for preliminary inspection and make limitations and outstanding questions easier to see.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="shell landing-approach">
+        <div>
+            <div class="eyebrow">BUILT AROUND TRANSPARENCY</div>
+            <h2>Completion is a status. Confidence needs context.</h2>
+            <p>ShipShield is built around a simple principle: a project should not be treated as ready just because someone marks it complete. Plans, progress, evidence, risks, and verification limits should be understandable.</p>
+        </div>
+        <div class="approach-points">
+            <p><span>✓</span> Editable plans and explicit approval</p>
+            <p><span>✓</span> Structured milestones, tasks, and risks</p>
+            <p><span>✓</span> Evidence records with clear limitations</p>
+            <p><span>✓</span> Preliminary GitHub repository inspection</p>
+        </div>
+    </section>
+
+    <section class="shell landing-status">
+        <div>
+            <div class="eyebrow">CURRENT PRODUCT STAGE</div>
+            <h2>A working MVP, built transparently.</h2>
+            <p>The current version supports project setup, deterministic starter plans, plan validation and approval, progress tracking, risk records, evidence records, and preliminary GitHub repository inspection. AI-generated planning and deeper automated verification remain future capabilities.</p>
+        </div>
+        <a class="button secondary" href="https://github.com/SamuelNiiOdoiOddoye/Telix-Shipshield" target="_blank" rel="noopener noreferrer">Explore the source code ↗</a>
+    </section>
+
+    <section class="shell landing-final">
+        <div class="eyebrow">START WHERE YOU ARE</div>
+        <h2>A new project or the next step in an existing one — give the work a clear place to move forward.</h2>
+        <div class="landing-actions">
+            <a class="button" href="{% url 'projects:register' %}">Create your workspace →</a>
+            <a class="button ghost" href="{% url 'login' %}">I'm returning to ShipShield</a>
+        </div>
+    </section>
+</main>
+{% endblock %}
