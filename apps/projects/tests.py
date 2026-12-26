@@ -166,3 +166,25 @@ class RegistrationViewTests(TestCase):
         self.client.force_login(self.user)
         response = self.client.get(reverse("projects:register"))
         self.assertRedirects(response, reverse("projects:dashboard"))
+
+
+
+class PublicLandingPageTests(TestCase):
+    def test_landing_page_is_public_and_explains_both_entry_points(self):
+        response = self.client.get(reverse("landing"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Whether you're shaping a new idea")
+        self.assertContains(response, "Create your workspace")
+        self.assertContains(response, "Sign in to continue")
+
+    def test_authenticated_user_is_redirected_to_workspace(self):
+        user = User.objects.create_user(
+            username="returning_shipshield_user",
+            password="Safe-test-password-927!",
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("landing"))
+
+        self.assertRedirects(response, reverse("projects:dashboard"))
