@@ -34,6 +34,8 @@ Starting with a functional Django MVP, the long-term vision is to develop an AI-
 - [AI Integration and Hackathon Context](#-ai-integration-and-hackathon-context)
 - [Technology Stack](#-technology-stack)
 - [Architecture and Engineering Principles](#-architecture-and-engineering-principles)
+- [Challenges and Engineering Decisions](#-challenges-and-engineering-decisions)
+- [Skills Demonstrated](#-skills-demonstrated)
 - [Getting Started](#-getting-started)
 - [Testing and Verification](#-testing-and-verification)
 - [Roadmap](#-roadmap)
@@ -264,9 +266,11 @@ This is an important engineering distinction:
 - **Not yet implemented:** full LLM-driven project-plan generation through Alan AI.
 - **Planned:** AI-assisted project understanding, plan generation, contextual recommendations, and richer project-aware workflows.
 
-The absence of that API integration does not mean the current planning foundation is an AI system. It means the MVP establishes the workflow and data structures on which that capability can later be built.
+The current `apps/assistant` module does **not** call an AI provider. Its `validate_project_plan()` function checks the structure and required fields of a proposed plan; it does not generate that plan. The repository's current requirements and implementation do not show a live Alan AI, OpenAI, Anthropic, or Gemini model request.
 
-The intended integration should preserve the product's core principles: editable outputs, validation, human review, and transparent reporting.
+That distinction matters when evaluating the project: ShipShield demonstrates backend preparation for safely handling structured plan data and a human-reviewed AI workflow, but it does not yet demonstrate a completed production LLM integration. I am keeping that limitation explicit rather than presenting validation code as model integration.
+
+The next implementation step is a provider adapter that sends project context to an explicitly configured model, requests a constrained structured response, validates the result through the existing plan validator, handles provider errors and timeouts, and presents the proposal for human editing and approval. Model-generated content must never create execution records without review.
 
 ---
 
@@ -333,6 +337,77 @@ The project is being developed in stages: establish the core workflow, validate 
 
 ---
 
+## 🧩 Challenges and Engineering Decisions
+
+This section records the concrete engineering problems encountered in the MVP, the decisions taken, and the reasons behind them.
+
+### 1. Turning an open-ended project description into usable execution data
+
+**Challenge:** A project description is unstructured. Execution features need predictable milestones, tasks, priorities, and acceptance criteria. Saving arbitrary JSON would make later tracking and reporting unreliable.
+
+**Decision:** Use a defined plan structure and validate it before saving. The assistant module currently validates the proposed JSON shape, required milestone/task titles, allowed priorities, and acceptance-criteria values.
+
+**Why:** A predictable contract makes the plan editable, testable, and suitable for a future model-generated response without trusting model output blindly. The current starter plan is deterministic; it is not represented as AI-generated.
+
+### 2. Preventing a draft from becoming active work prematurely
+
+**Challenge:** Users need to inspect and revise a plan before its milestones and tasks become execution records. A malformed or unreviewed plan should not create partial work.
+
+**Decision:** Save a draft separately from execution records and require an explicit approval action. Approval creates milestones, tasks, and acceptance criteria inside a database transaction.
+
+**Why:** The transaction protects consistency: if creation fails, the operation can roll back rather than leave a partially created project plan. Row locking and approval-state checks also reduce conflicting edits or repeated approvals.
+
+### 3. Protecting project data between users
+
+**Challenge:** Project, task, plan, and risk identifiers must not allow one account to inspect or modify another account's information.
+
+**Decision:** Check project ownership in the relevant views and scope task/risk lookups through the owning project. Planning operations also verify that the requesting user owns the project.
+
+**Why:** Authentication alone is not authorization. The ownership checks enforce the boundary at the operation that reads or changes the data.
+
+### 4. Inspecting repositories without claiming more than the integration proves
+
+**Challenge:** Repository metadata and documentation can reveal useful readiness signals, but they cannot prove that an application runs, that tests pass, or that it is secure.
+
+**Decision:** Treat GitHub inspection as preliminary evidence and explicitly distinguish observed repository information from executed verification.
+
+**Why:** This avoids false confidence. A missing README section or test configuration is a signal to investigate, not proof that the software is defective.
+
+### 5. Recording evidence without overstating verification
+
+**Challenge:** A link or description supplied by a user is not automatically verified evidence.
+
+**Decision:** Keep evidence records distinct from verification outcomes and document that the current MVP's evidence support is limited to typed records, descriptions, and optional URLs.
+
+**Why:** The product should preserve provenance and make the verification status clear instead of treating every submitted artifact as proof.
+
+### 6. Delivering a useful MVP within the available integration constraints
+
+**Challenge:** The intended Alan AI integration could not be completed during the hackathon because the required API access was unavailable.
+
+**Decision:** Ship the deterministic planning flow, validation, draft persistence, approval workflow, project tracking, and preliminary GitHub integration without pretending a live model was connected.
+
+**Why:** A working, testable foundation was more honest and useful than an unverified AI demo. The provider integration remains a clearly identified next step.
+
+---
+
+## 🧰 Skills Demonstrated
+
+The current repository provides practical evidence of the following skills:
+
+| Area | Technologies and practices | Evidence in this project |
+|---|---|---|
+| Backend development | Python, Django | Modular applications, views, services, authentication, request handling |
+| Data modelling | PostgreSQL, Django ORM | Projects, plans, milestones, tasks, risks, evidence, relationships |
+| API and external integration | GitHub API tooling, PyGithub | Repository connection and preliminary repository inspection |
+| Frontend development | HTML, CSS, JavaScript, Django templates | Responsive server-rendered application pages and user workflows |
+| Validation and business logic | Python services, structured JSON validation | Plan validation, allowed values, draft/approval rules |
+| Security | Django authentication, ownership checks, CSRF protection | User-scoped project operations and protected POST actions |
+| Testing and quality | Django tests, pytest tooling, Ruff | Automated test coverage, development checks, linting |
+| Deployment fundamentals | Gunicorn, WhiteNoise, environment configuration | Deployable Django application and static asset handling |
+
+**Scope note:** React and TypeScript are demonstrated in the separate TSMS web foundation, not in this ShipShield repository. AI provider integration is planned but not currently implemented here.
+ 
 ## 🚀 Getting Started
 
 You can explore the deployed MVP or run the application locally.
