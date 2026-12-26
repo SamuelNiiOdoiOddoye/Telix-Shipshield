@@ -9,6 +9,13 @@ from django.views.decorators.http import require_http_methods
 from apps.projects.models import Project, Risk
 
 
+def landing(request):
+    """Render the public product introduction for new and returning visitors."""
+    if request.user.is_authenticated:
+        return redirect("projects:dashboard")
+    return render(request, "landing.html")
+
+
 @login_required
 def dashboard(request):
     projects = list(
